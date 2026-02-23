@@ -1,0 +1,10 @@
+pandas
+numpy
+ccxt
+pyyaml
+ta
+matplotlib
+stable-baselines3
+gymnasium
+optuna
+scikit-learn

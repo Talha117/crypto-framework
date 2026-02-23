@@ -1,0 +1,52 @@
+exchange:
+  name: binance
+  api_key: "I0M0ZolO3hLq1diaR08thRFFpBznXxjj8cysTkXschF14GHDt8rWDVGAsSx0tSQO"
+  secret: "wRxP7EriIrLhHxX4q2hi1MUQe9cVBMDDY5pKKwaOG2XHB0PSf2e5vi4IkhryhIId"
+  testnet: true
+
+risk:
+  use_kelly: false
+  max_risk_per_trade: 0.05
+
+trading:
+  symbol: ZEC/USDT
+  timeframe: 1m
+  leverage: 20
+  risk_per_trade: 0.2
+  max_positions: 1
+
+strategy:
+  atr_window: 5
+  rsi_window: 7
+  rsi_long: 33
+  rsi_short: 73
+  vwap_atr_multiplier: 0.3
+  funding_threshold: 0.0005
+  grid_atr_multiplier: 0.5
+  take_profit: 0.05
+  stop_loss: 0.02
+  adx_threshold: 25
+
+execution:
+  fee: 0.0004
+  slippage: 0.0002
+  live_trading: true
+  position_size: 1
+
+rl:
+  model_type: PPO
+  total_timesteps: 100000
+  learning_rate: 0.0003
+  gamma: 0.99
+  ent_coef: 0.01
+
+optimization:
+  n_trials: 50
+  params:
+    rsi_window: [5, 30]
+    atr_window: [5, 30]
+    rsi_long: [20, 45]
+    rsi_short: [55, 80]
+
+backtest:
+  initial_capital: 500
